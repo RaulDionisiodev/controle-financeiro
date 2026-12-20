@@ -21,8 +21,12 @@ function Lancamentos() {
     try {
       const dados = await listarGastos(mes, ano);
       setGastos(dados);
-    } catch {
-      setErro('Não foi possível carregar os gastos.');
+    } catch (e) {
+        const modo = window.matchMedia('(display-mode: standalone)').matches
+          ? 'app instalado'
+          : 'navegador';
+        const detalhe = e instanceof Error ? e.message : 'erro desconhecido';
+        setErro(`Não foi possível carregar os gastos. (${detalhe} · ${modo})`);
     } finally {
       setCarregando(false);
     }
